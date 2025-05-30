@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:14
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: rails
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: sistema_gerenciamento_production
+    ports:
+      - "5433:5432"
+
+  web:
+    build: .
+    command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"
+    volumes:
+      - .:/rails
+    working_dir: /rails
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      RAILS_ENV: production
+      DATABASE_URL: postgres://rails:password@db:5432/sistema_gerenciamento_production
+      RAILS_MASTER_KEY: 91f2af64dd153984aae05924264be900
+      RAILS_SERVE_STATIC_FILES: "true"
+    entrypoint: ["/rails/bin/docker-entrypoint"]
+
+volumes:
+  db_data:

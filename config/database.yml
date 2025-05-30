@@ -1,0 +1,33 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: <%= ENV.fetch("POSTGRES_USER") { 'rails' } %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD") { 'password' } %>
+  host: <%= ENV.fetch("RAILS_DATABASE_HOST") { 'db' } %>
+  port: 5432
+
+development:
+  <<: *default
+  database: sistema_gerenciamento_development
+
+test:
+  <<: *default
+  database: sistema_gerenciamento_test
+
+production:
+  primary:
+    <<: *default
+    database: <%= ENV.fetch("POSTGRES_DB") { 'sistema_gerenciamento_production' } %>
+
+  cable:
+    <<: *default
+    database: <%= ENV.fetch("POSTGRES_DB") { 'sistema_gerenciamento_production' } %>
+
+  queue:
+    <<: *default
+    database: <%= ENV.fetch("POSTGRES_DB") { 'sistema_gerenciamento_production' } %>
+
+  cache:
+    <<: *default
+    database: <%= ENV.fetch("POSTGRES_DB") { 'sistema_gerenciamento_production' } %>
